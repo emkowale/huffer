@@ -1,14 +1,14 @@
 <?php
 /*
+ * Version: 1.0.2
  * Plugin Name: Huffer
  * Description: Affiliate commission reporting for WooCommerce.
  * Author: Eric Kowalewski
- * Version: 1.0.1
  * Plugin URI: https://github.com/emkowale/huffer
  * Update URI: https://github.com/emkowale/huffer
  */
 if (!defined('ABSPATH')) exit;
-define('HUFFER_VERSION','1.0.1');
+define('HUFFER_VERSION','1.0.2');
 define('HUFFER_OPT_KEY','huffer_settings');
 define('HUFFER_CAP','manage_woocommerce');
 define('HUFFER_FUZZY_CUTOFF','2025-11-01');
