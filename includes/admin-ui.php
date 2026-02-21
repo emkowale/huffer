@@ -22,11 +22,13 @@ function huffer_render(){
     echo '<h2 class="nav-tab-wrapper">';
     huffer_tab_link('settings','Settings',$tab,$range);
     huffer_tab_link('affiliates','Affiliates',$tab,$range);
+    huffer_tab_link('commissions','Commisions',$tab,$range);
     huffer_tab_link('materials','Material Costs',$tab,$range);
     huffer_tab_link('report','Run Report',$tab,$range);
     echo '</h2>';
     switch($tab){
         case 'affiliates': huffer_affiliates_tab($range); break;
+        case 'commissions': huffer_commissions_tab($range); break;
         case 'materials': huffer_materials_tab($range); break;
         case 'report': huffer_report_tab($range); break;
         default: huffer_settings_tab(); break;

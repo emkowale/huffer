@@ -38,6 +38,29 @@ function huffer_item_sku($item){
     return trim($sku);
 }
 
+function huffer_site_slug_meta_keys(){
+    return ['site_slug','Site Slug','site','Site','affiliate_slug','Affiliate Slug','_aff_site','_aff_site_slug','_aff_slug','_aff_vsku'];
+}
+
+function huffer_item_site_slug($item){
+    foreach(huffer_site_slug_meta_keys() as $mk){
+        $val=trim((string)wp_unslash($item->get_meta($mk,true)));
+        if($val==='') continue;
+        if($mk==='_aff_vsku' && strpos($val,'-')!==false) $val=substr($val,0,strpos($val,'-'));
+        $slug=huffer_norm_slug_value($val);
+        if($slug!=='') return $slug;
+    }
+    return '';
+}
+
+function huffer_item_site_name($item,$fallback=''){
+    $company=trim((string)wp_unslash($item->get_meta('Company Name', true)));
+    if($company!=='') return $company;
+    $site_name=trim((string)wp_unslash($item->get_meta('Site Name', true)));
+    if($site_name!=='') return $site_name;
+    return trim((string)$fallback);
+}
+
 function huffer_norm_slug_value($val){
     $v=trim((string)$val); if($v==='') return '';
     $host='';
